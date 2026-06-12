@@ -1234,6 +1234,56 @@ class EvidenceAdapter:
         self._reranker = reranker
         self.hints = hints or RetrievalHints(collections=list(collections))
 
+    @classmethod
+    def from_settings(
+        cls,
+        settings: Any,
+        collections: tuple[str, ...] = ("telecom_rf", "telecom_rf_troubleshooting"),
+        hints: RetrievalHints | None = None,
+    ) -> "EvidenceAdapter":
+        """Build a PRODUCTION adapter backed by the existing federated HybridSearch
+        (mirrors scripts/eval_rf_baseline.build_search). Without this, an
+        `EvidenceAdapter(settings)` has an empty `_hybrids` and silently retrieves
+        nothing. Requires real Chroma + BM25 indexes, so this is an integration
+        path only; unit tests inject a fake adapter and never call this.
+        """
+        from src.core.query_engine.query_processor import QueryProcessor
+        from src.core.query_engine.hybrid_search import create_hybrid_search
+        from src.core.query_engine.dense_retriever import create_dense_retriever
+        from src.core.query_engine.sparse_retriever import create_sparse_retriever
+        from src.core.query_engine.reranker import create_core_reranker
+        from src.ingestion.storage.bm25_indexer import BM25Indexer
+        from src.libs.embedding.embedding_factory import EmbeddingFactory
+        from src.libs.vector_store.vector_store_factory import VectorStoreFactory
+
+        embedding_client = EmbeddingFactory.create(settings)
+        query_processor = QueryProcessor()
+        hybrids: dict[str, Any] = {}
+        for collection in collections:
+            vector_store = VectorStoreFactory.create(settings, collection_name=collection)
+            dense = create_dense_retriever(
+                settings=settings, embedding_client=embedding_client, vector_store=vector_store
+            )
+            bm25 = BM25Indexer(index_dir=f"data/db/bm25/{collection}")
+            sparse = create_sparse_retriever(
+                settings=settings, bm25_indexer=bm25, vector_store=vector_store
+            )
+            sparse.default_collection = collection
+            hybrids[collection] = create_hybrid_search(
+                settings=settings,
+                query_processor=query_processor,
+                dense_retriever=dense,
+                sparse_retriever=sparse,
+            )
+        reranker = create_core_reranker(settings)
+        return cls(
+            settings=settings,
+            collections=collections,
+            hybrids=hybrids,
+            reranker=reranker,
+            hints=hints,
+        )
+
     def search(
         self,
         query: str,
@@ -2179,6 +2229,19 @@ def test_decide_next_action_generates_hypotheses_after_evidence():
     assert decide_next_action(session) == NextAction.GENERATE_HYPOTHESES
 
 
+def test_decide_next_action_stops_for_unsupported_issue_type():
+    session = DiagnosisSession(
+        board_id="B1",
+        issue_description="batch yield problem",
+        issue_type=IssueType.PRODUCTION_BATCH,
+        known_facts=["scope=batch"],
+        clarify_rounds=2,
+    )
+
+    # production_batch has no v1 skill pack -> stop for human triage, never retrieve.
+    assert decide_next_action(session) == NextAction.STOP
+
+
 def test_orchestrator_dispatches_ask_user_to_classifier():
     calls = []
 
@@ -2330,6 +2393,7 @@ from __future__ import annotations
 from typing import Any
 
 from src.agent.models import DiagnosisSession, IssueType, NextAction, SessionStatus
+from src.agent.skills import select_skill_name
 
 
 def _missing_critical_facts(session: DiagnosisSession) -> bool:
@@ -2374,6 +2438,11 @@ def decide_next_action(session: DiagnosisSession) -> NextAction:
         return NextAction.STOP
     if _missing_critical_facts(session) and session.clarify_rounds < session.max_clarify_rounds:
         return NextAction.ASK_USER
+    if select_skill_name(session.issue_type) is None:
+        # v1 only supports issue types that have a skill pack (desense, tx_metric).
+        # Unknown / production_batch: stop for human triage rather than retrieving
+        # against a missing pack (which would crash the retrieve/hypotheses steps).
+        return NextAction.STOP
     if not session.evidence:
         return NextAction.RETRIEVE_EVIDENCE
     if session.evidence and not session.hypotheses:
@@ -2427,7 +2496,7 @@ class DiagnosisOrchestrator:
         user_input: str | None,
     ) -> tuple[DiagnosisSession, str]:
         if action == NextAction.STOP:
-            return session, "[停止] session is closed"
+            return session, "[停止] 无法继续（会话已关闭，或问题类型超出 v1 支持范围，需人工分诊）"
         if action == NextAction.ASK_USER:
             if self.classify_step is None:
                 return session, "[追问] need more information"
@@ -2674,7 +2743,9 @@ def build_orchestrator(
             from src.core.settings import load_settings
 
             settings = load_settings()
-        adapter = EvidenceAdapter(settings)
+        # from_settings builds the real federated HybridSearch; a bare
+        # EvidenceAdapter(settings) would retrieve nothing (empty _hybrids).
+        adapter = EvidenceAdapter.from_settings(settings)
 
     def _pack(session: DiagnosisSession):
         return skill_packs.get(session.issue_type)
