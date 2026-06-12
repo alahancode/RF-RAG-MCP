@@ -16,6 +16,7 @@ import re
 
 import jieba
 
+from src.core.jieba_utils import ensure_rf_userdict_loaded
 from src.core.types import Chunk
 
 
@@ -68,6 +69,10 @@ class SparseEncoder:
         
         self.min_term_length = min_term_length
         self.lowercase = lowercase
+        # RF domain adaptation (Phase 2a): keep index-side tokenization
+        # consistent with QueryProcessor's query-side tokenization by
+        # loading the same RF jieba userdict.
+        ensure_rf_userdict_loaded()
     
     def encode(
         self,

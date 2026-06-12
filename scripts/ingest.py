@@ -106,16 +106,16 @@ def parse_args() -> argparse.Namespace:
 
 def discover_files(path: str, extensions: List[str] = None) -> List[Path]:
     """Discover files to process from path.
-    
+
     Args:
         path: File or directory path
-        extensions: List of file extensions to include (default: ['.pdf'])
-    
+        extensions: List of file extensions to include (default: ['.pdf', '.docx'])
+
     Returns:
         List of file paths to process
     """
     if extensions is None:
-        extensions = ['.pdf']
+        extensions = ['.pdf', '.docx']
     
     path = Path(path)
     

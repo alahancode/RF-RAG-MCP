@@ -1,0 +1,751 @@
+{
+  "collections": [
+    "telecom_rf",
+    "telecom_rf_troubleshooting"
+  ],
+  "fusion_top_k": 10,
+  "final_top_k": 5,
+  "ablation": true,
+  "overall": {
+    "n": 18,
+    "rank1_accuracy": 0.6666666666666666,
+    "mrr": 0.7638888888888888,
+    "dense_rank1_accuracy": 0.4444444444444444,
+    "dense_mrr": 0.5944444444444444,
+    "bm25_rank1_accuracy": 0.1111111111111111,
+    "bm25_mrr": 0.24074074074074073
+  },
+  "by_root_cause": {
+    "DESENSE-A": {
+      "n": 3,
+      "rank1_accuracy": 0.6666666666666666,
+      "all_correct": false,
+      "all_same_top1_chunk": false,
+      "top1_chunks": [
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0001_26f11e43",
+        "a4b59763_0000_608dca6f"
+      ],
+      "item_ids": [
+        "DS-A1",
+        "DS-A2",
+        "DS-A3"
+      ]
+    },
+    "DESENSE-B": {
+      "n": 3,
+      "rank1_accuracy": 0.3333333333333333,
+      "all_correct": false,
+      "all_same_top1_chunk": false,
+      "top1_chunks": [
+        "95abbc70_0000_ac0ed25f",
+        "9070ea47_0000_87e41e4e",
+        "a4b59763_0000_608dca6f"
+      ],
+      "item_ids": [
+        "DS-B1",
+        "DS-B2",
+        "DS-B3"
+      ]
+    },
+    "DESENSE-C": {
+      "n": 3,
+      "rank1_accuracy": 1.0,
+      "all_correct": true,
+      "all_same_top1_chunk": true,
+      "top1_chunks": [
+        "b6b6a981_0000_7512e586",
+        "b6b6a981_0000_7512e586",
+        "b6b6a981_0000_7512e586"
+      ],
+      "item_ids": [
+        "DS-C1",
+        "DS-C2",
+        "DS-C3"
+      ]
+    },
+    "DESENSE-D": {
+      "n": 3,
+      "rank1_accuracy": 1.0,
+      "all_correct": true,
+      "all_same_top1_chunk": true,
+      "top1_chunks": [
+        "9070ea47_0000_87e41e4e",
+        "9070ea47_0000_87e41e4e",
+        "9070ea47_0000_87e41e4e"
+      ],
+      "item_ids": [
+        "DS-D1",
+        "DS-D2",
+        "DS-D3"
+      ]
+    },
+    "DESENSE-E": {
+      "n": 3,
+      "rank1_accuracy": 1.0,
+      "all_correct": true,
+      "all_same_top1_chunk": true,
+      "top1_chunks": [
+        "96b486fa_0000_67c55f74",
+        "96b486fa_0000_67c55f74",
+        "96b486fa_0000_67c55f74"
+      ],
+      "item_ids": [
+        "DS-E1",
+        "DS-E2",
+        "DS-E3"
+      ]
+    },
+    "DESENSE-F": {
+      "n": 3,
+      "rank1_accuracy": 0.0,
+      "all_correct": false,
+      "all_same_top1_chunk": false,
+      "top1_chunks": [
+        "a4b59763_0000_608dca6f",
+        "a4b59763_0000_608dca6f",
+        "b6b6a981_0000_7512e586"
+      ],
+      "item_ids": [
+        "DS-F1",
+        "DS-F2",
+        "DS-F3"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "DS-A1",
+      "question": "发射一开 RX 就 desense，TX 功率越大越差，全批板都一样；关 TX 就恢复，在路径上串个衰减或滤波也能压下来。",
+      "expected_label": "DESENSE-A",
+      "expected_chunk_ids": [
+        "a4b59763_0000_608dca6f"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "b6b6a981_0000_7512e586",
+        "95abbc70_0000_ac0ed25f",
+        "96b486fa_0000_67c55f74",
+        "20fd24cc_0000_3804fe08"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0002_a5b2566c",
+        "95abbc70_0000_ac0ed25f",
+        "96b486fa_0000_67c55f74",
+        "b6b6a981_0000_7512e586"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0004_810ad98e",
+        "20fd24cc_0002_2c00c9ac",
+        "20fd24cc_0005_371ae3f7"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-A2",
+      "question": "整批模组只要打开发射，接收灵敏度就掉，功率拉满掉得更多；停发射立刻好。试着在链路里加了个滤波，灵敏度回来不少。",
+      "expected_label": "DESENSE-A",
+      "expected_chunk_ids": [
+        "a4b59763_0000_608dca6f"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "caa08e2a_0001_26f11e43",
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0000_3804fe08",
+        "a4b59763_0000_608dca6f",
+        "4b438f38_0000_923b48d6"
+      ],
+      "hybrid_rank1": 0.0,
+      "hybrid_mrr": 0.25,
+      "dense_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0001_26f11e43",
+        "caa08e2a_0002_a5b2566c",
+        "96b486fa_0000_67c55f74",
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0003_ccffa637",
+        "20fd24cc_0006_e9931806",
+        "4b438f38_0000_923b48d6"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-A3",
+      "question": "所有板子一致：TX 工作时 RX 变差、关掉就正常；在通路里插衰减能改善，像是某条通路把发射能量漏了进来。",
+      "expected_label": "DESENSE-A",
+      "expected_chunk_ids": [
+        "a4b59763_0000_608dca6f"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "b6b6a981_0000_7512e586",
+        "caa08e2a_0001_26f11e43",
+        "caa08e2a_0002_a5b2566c",
+        "96b486fa_0000_67c55f74"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "caa08e2a_0002_a5b2566c",
+        "caa08e2a_0001_26f11e43",
+        "a4b59763_0000_608dca6f",
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0000_0dadc351"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.3333333333333333,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0003_ceb4ad1f",
+        "4b438f38_0006_1b398678",
+        "20fd24cc_0007_aaf9591b",
+        "a94a593e_0428_52037a32"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-B1",
+      "question": "desense 固定在某个频点，关了 TX 还在，频谱上看是一个窄窄的尖峰，全批一致。",
+      "expected_label": "DESENSE-B",
+      "expected_chunk_ids": [
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "95abbc70_0000_ac0ed25f",
+        "a4b59763_0000_608dca6f",
+        "b6b6a981_0000_7512e586",
+        "96b486fa_0000_67c55f74",
+        "9070ea47_0000_87e41e4e"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "95abbc70_0000_ac0ed25f",
+        "a4b59763_0000_608dca6f",
+        "b6b6a981_0000_7512e586",
+        "caa08e2a_0002_a5b2566c",
+        "96b486fa_0000_67c55f74"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0003_ccffa637",
+        "20fd24cc_0005_371ae3f7",
+        "4b438f38_0004_810ad98e",
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0002_2c00c9ac"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-B2",
+      "question": "某个特定信道灵敏度特别差、别的信道正常；把发射关了也没用，频谱里在那个频率上有根细线一样的杂散。",
+      "expected_label": "DESENSE-B",
+      "expected_chunk_ids": [
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "9070ea47_0000_87e41e4e",
+        "caa08e2a_0002_a5b2566c",
+        "caa08e2a_0001_26f11e43",
+        "20fd24cc_0000_3804fe08",
+        "96b486fa_0000_67c55f74"
+      ],
+      "hybrid_rank1": 0.0,
+      "hybrid_mrr": 0.0,
+      "dense_retrieved_chunk_ids": [
+        "caa08e2a_0002_a5b2566c",
+        "caa08e2a_0001_26f11e43",
+        "95abbc70_0000_ac0ed25f",
+        "a4b59763_0000_608dca6f",
+        "9070ea47_0000_87e41e4e"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.3333333333333333,
+      "bm25_retrieved_chunk_ids": [
+        "4b438f38_0000_923b48d6",
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0006_1b398678",
+        "20fd24cc_0005_371ae3f7",
+        "20fd24cc_0007_aaf9591b"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-B3",
+      "question": "接收只在某一个固定频率上恶化，和发不发射无关，用频谱仪看是个单频尖刺。",
+      "expected_label": "DESENSE-B",
+      "expected_chunk_ids": [
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "9070ea47_0000_87e41e4e",
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0002_a5b2566c",
+        "20fd24cc_0000_3804fe08"
+      ],
+      "hybrid_rank1": 0.0,
+      "hybrid_mrr": 0.3333333333333333,
+      "dense_retrieved_chunk_ids": [
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0002_a5b2566c",
+        "caa08e2a_0001_26f11e43",
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0000_0dadc351"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0003_ceb4ad1f",
+        "4b438f38_0006_1b398678",
+        "20fd24cc_0005_371ae3f7",
+        "4b438f38_0000_923b48d6"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-C1",
+      "question": "只有数据/显示跑起来时 RX 才变差，关 TX 没用，底噪整体抬高了一片（不是单个尖峰）。",
+      "expected_label": "DESENSE-C",
+      "expected_chunk_ids": [
+        "b6b6a981_0000_7512e586"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "b6b6a981_0000_7512e586",
+        "95abbc70_0000_ac0ed25f",
+        "96b486fa_0000_67c55f74",
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0002_a5b2566c"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "caa08e2a_0002_a5b2566c",
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0001_26f11e43",
+        "a4b59763_0000_608dca6f",
+        "b6b6a981_0000_7512e586"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.2,
+      "bm25_retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "a94a593e_0428_52037a32",
+        "20fd24cc_0007_aaf9591b",
+        "513f0f82_0497_086943f7",
+        "513f0f82_0470_6b28ebcb"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-C2",
+      "question": "屏幕/摄像头一工作接收就劣化、单纯发射无关；不是单频尖峰，而是一整段噪声地板被抬起来。把数据流停掉就好转。",
+      "expected_label": "DESENSE-C",
+      "expected_chunk_ids": [
+        "b6b6a981_0000_7512e586"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "b6b6a981_0000_7512e586",
+        "9070ea47_0000_87e41e4e",
+        "a4b59763_0000_608dca6f",
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0001_26f11e43"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "caa08e2a_0001_26f11e43",
+        "b6b6a981_0000_7512e586",
+        "caa08e2a_0002_a5b2566c",
+        "a4b59763_0000_608dca6f",
+        "96b486fa_0000_67c55f74"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.5,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0008_a1f35d69",
+        "b6b6a981_0000_7512e586",
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.25
+    },
+    {
+      "id": "DS-C3",
+      "question": "RX 恶化跟着数字总线的忙闲走——总线一跑就差、空闲就好；和 TX 无关，频谱是宽带噪声抬升。",
+      "expected_label": "DESENSE-C",
+      "expected_chunk_ids": [
+        "b6b6a981_0000_7512e586"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "b6b6a981_0000_7512e586",
+        "95abbc70_0000_ac0ed25f",
+        "9070ea47_0000_87e41e4e",
+        "caa08e2a_0002_a5b2566c",
+        "caa08e2a_0001_26f11e43"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "caa08e2a_0002_a5b2566c",
+        "b6b6a981_0000_7512e586",
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0001_26f11e43",
+        "a4b59763_0000_608dca6f"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.5,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0003_ceb4ad1f",
+        "4b438f38_0006_1b398678",
+        "a94a593e_0428_52037a32",
+        "513f0f82_0497_086943f7"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-D1",
+      "question": "灵敏度/NF 莫名其妙变差，跟 TX 和数字都没关系，不加输入信号频谱里就有杂散，动一下偏置或供电电压表现就变。",
+      "expected_label": "DESENSE-D",
+      "expected_chunk_ids": [
+        "9070ea47_0000_87e41e4e"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "9070ea47_0000_87e41e4e",
+        "caa08e2a_0002_a5b2566c",
+        "96b486fa_0000_67c55f74",
+        "20fd24cc_0000_3804fe08",
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "caa08e2a_0001_26f11e43",
+        "9070ea47_0000_87e41e4e",
+        "caa08e2a_0002_a5b2566c",
+        "95abbc70_0000_ac0ed25f",
+        "a4b59763_0000_608dca6f"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.5,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "9070ea47_0000_87e41e4e",
+        "20fd24cc_0002_2c00c9ac",
+        "4b438f38_0000_923b48d6",
+        "20fd24cc_0003_ccffa637"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.5
+    },
+    {
+      "id": "DS-D2",
+      "question": "接收链路无缘无故 NF 恶化，外面什么都没开、连输入信号都不加，频谱上自己就冒出杂散；调低噪放供电电压现象还会变，有的板有有的板没有。",
+      "expected_label": "DESENSE-D",
+      "expected_chunk_ids": [
+        "9070ea47_0000_87e41e4e"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "9070ea47_0000_87e41e4e",
+        "20fd24cc_0000_3804fe08",
+        "caa08e2a_0002_a5b2566c",
+        "4b438f38_0003_ceb4ad1f",
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "9070ea47_0000_87e41e4e",
+        "caa08e2a_0000_0dadc351",
+        "caa08e2a_0001_26f11e43",
+        "caa08e2a_0002_a5b2566c",
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0003_ceb4ad1f",
+        "4b438f38_0006_1b398678",
+        "9070ea47_0000_87e41e4e",
+        "20fd24cc_0008_a1f35d69"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.25
+    },
+    {
+      "id": "DS-D3",
+      "question": "RX 变差和外部任何源都对不上，断掉所有激励还是坏；空载看频谱有自发尖峰，碰一下电路或改供电就不一样。",
+      "expected_label": "DESENSE-D",
+      "expected_chunk_ids": [
+        "9070ea47_0000_87e41e4e"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "9070ea47_0000_87e41e4e",
+        "b6b6a981_0000_7512e586",
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0002_a5b2566c",
+        "caa08e2a_0001_26f11e43"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0002_a5b2566c",
+        "9070ea47_0000_87e41e4e",
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0001_26f11e43"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.3333333333333333,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0006_1b398678",
+        "9070ea47_0000_87e41e4e",
+        "513f0f82_0010_0aab3de4",
+        "513f0f82_0011_29eea9d4"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.3333333333333333
+    },
+    {
+      "id": "DS-E1",
+      "question": "只有个别板 desense，同批其他板都正常，测下来那颗滤波器 S 参数超标。",
+      "expected_label": "DESENSE-E",
+      "expected_chunk_ids": [
+        "96b486fa_0000_67c55f74"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "96b486fa_0000_67c55f74",
+        "20fd24cc_0000_3804fe08",
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0002_a5b2566c",
+        "9070ea47_0000_87e41e4e"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "96b486fa_0000_67c55f74",
+        "a4b59763_0000_608dca6f",
+        "95abbc70_0000_ac0ed25f",
+        "9070ea47_0000_87e41e4e",
+        "b6b6a981_0000_7512e586"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0006_1b398678",
+        "4b438f38_0004_810ad98e",
+        "20fd24cc_0002_2c00c9ac"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-E2",
+      "question": "就一两块板接收差、其余整批都好；对比好板发现某个滤波器的插损/抑制不对，换一颗就恢复了。",
+      "expected_label": "DESENSE-E",
+      "expected_chunk_ids": [
+        "96b486fa_0000_67c55f74"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "96b486fa_0000_67c55f74",
+        "a4b59763_0000_608dca6f",
+        "9070ea47_0000_87e41e4e",
+        "caa08e2a_0001_26f11e43",
+        "caa08e2a_0000_0dadc351"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "96b486fa_0000_67c55f74",
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0001_26f11e43",
+        "caa08e2a_0000_0dadc351",
+        "caa08e2a_0002_a5b2566c"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0001_b9d7cc30",
+        "96b486fa_0000_67c55f74",
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0008_a1f35d69",
+        "a4b59763_0000_608dca6f"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.5
+    },
+    {
+      "id": "DS-E3",
+      "question": "同一批里偶发一两块接收异常、别的板没问题，换掉某个滤波器后就好了。",
+      "expected_label": "DESENSE-E",
+      "expected_chunk_ids": [
+        "96b486fa_0000_67c55f74"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "96b486fa_0000_67c55f74",
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0000_0dadc351",
+        "caa08e2a_0001_26f11e43",
+        "9070ea47_0000_87e41e4e"
+      ],
+      "hybrid_rank1": 1.0,
+      "hybrid_mrr": 1.0,
+      "dense_retrieved_chunk_ids": [
+        "96b486fa_0000_67c55f74",
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0001_26f11e43",
+        "caa08e2a_0002_a5b2566c",
+        "caa08e2a_0000_0dadc351"
+      ],
+      "dense_rank1": 1.0,
+      "dense_mrr": 1.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0001_b9d7cc30",
+        "20fd24cc_0008_a1f35d69",
+        "20fd24cc_0005_371ae3f7",
+        "a4b59763_0000_608dca6f"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.0
+    },
+    {
+      "id": "DS-F1",
+      "question": "TX 一开就 desense、随功率恶化，但导电路径几乎没贡献、串滤波也没用；近场探头在一个无源元件附近有强热点。",
+      "expected_label": "DESENSE-F",
+      "expected_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0001_b9d7cc30"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "20fd24cc_0000_3804fe08",
+        "b6b6a981_0000_7512e586",
+        "96b486fa_0000_67c55f74",
+        "4b438f38_0006_1b398678"
+      ],
+      "hybrid_rank1": 0.0,
+      "hybrid_mrr": 0.5,
+      "dense_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "96b486fa_0000_67c55f74",
+        "b6b6a981_0000_7512e586",
+        "caa08e2a_0002_a5b2566c",
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.0,
+      "bm25_retrieved_chunk_ids": [
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0004_810ad98e",
+        "4b438f38_0006_1b398678",
+        "20fd24cc_0001_b9d7cc30"
+      ],
+      "bm25_rank1": 0.0,
+      "bm25_mrr": 0.5
+    },
+    {
+      "id": "DS-F2",
+      "question": "发射时接收变差、功率越大越差，可是在通路里加滤波/衰减完全不管用；近场探头扫，热点集中在某个不带源的小元件上。",
+      "expected_label": "DESENSE-F",
+      "expected_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0001_b9d7cc30"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "b6b6a981_0000_7512e586",
+        "20fd24cc_0000_3804fe08",
+        "caa08e2a_0001_26f11e43",
+        "20fd24cc_0001_b9d7cc30"
+      ],
+      "hybrid_rank1": 0.0,
+      "hybrid_mrr": 0.3333333333333333,
+      "dense_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "96b486fa_0000_67c55f74",
+        "caa08e2a_0001_26f11e43",
+        "b6b6a981_0000_7512e586",
+        "95abbc70_0000_ac0ed25f"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0001_b9d7cc30",
+        "4b438f38_0004_810ad98e",
+        "20fd24cc_0007_aaf9591b"
+      ],
+      "bm25_rank1": 1.0,
+      "bm25_mrr": 1.0
+    },
+    {
+      "id": "DS-F3",
+      "question": "只有发射时 RX 才劣化，但确认不是走线传导漏进去的（加滤波无效），近场扫描发现是板上某个无源器件在往外辐射。",
+      "expected_label": "DESENSE-F",
+      "expected_chunk_ids": [
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0001_b9d7cc30"
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "b6b6a981_0000_7512e586",
+        "a4b59763_0000_608dca6f",
+        "20fd24cc_0000_3804fe08",
+        "96b486fa_0000_67c55f74",
+        "caa08e2a_0001_26f11e43"
+      ],
+      "hybrid_rank1": 0.0,
+      "hybrid_mrr": 0.3333333333333333,
+      "dense_retrieved_chunk_ids": [
+        "a4b59763_0000_608dca6f",
+        "caa08e2a_0002_a5b2566c",
+        "95abbc70_0000_ac0ed25f",
+        "caa08e2a_0001_26f11e43",
+        "b6b6a981_0000_7512e586"
+      ],
+      "dense_rank1": 0.0,
+      "dense_mrr": 0.0,
+      "bm25_retrieved_chunk_ids": [
+        "20fd24cc_0001_b9d7cc30",
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0002_2c00c9ac",
+        "4b438f38_0003_ceb4ad1f",
+        "20fd24cc_0003_ccffa637"
+      ],
+      "bm25_rank1": 1.0,
+      "bm25_mrr": 1.0
+    }
+  ]
+}

@@ -326,8 +326,18 @@ class CoreReranker:
             )
             
         except Exception as e:
+            _elapsed = (time.monotonic() - _t0) * 1000.0
             logger.warning(f"Reranking failed, using fallback: {e}")
-            
+
+            if trace is not None:
+                trace.record_stage("rerank", {
+                    "method": self._reranker_type,
+                    "success": False,
+                    "used_fallback": True,
+                    "fallback_reason": str(e)[:200],
+                    "input_count": len(candidates),
+                }, elapsed_ms=_elapsed)
+
             if self.config.fallback_on_error:
                 # Return original order as fallback
                 fallback_results = []
@@ -342,7 +352,7 @@ class CoreReranker:
                             "rerank_fallback": True,
                         },
                     ))
-                
+
                 return RerankResult(
                     results=fallback_results,
                     used_fallback=True,

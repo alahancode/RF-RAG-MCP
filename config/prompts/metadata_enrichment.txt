@@ -1,4 +1,9 @@
-You are a metadata extraction assistant. Analyze the following text chunk and generate enriched metadata.
+You are a metadata extraction assistant for a 5G NR RF (radio frequency)
+knowledge base. The corpus contains three kinds of documents: 3GPP TS
+38.101-1 standard text (clause numbers like "6.4.2.1", tables of
+requirements), internal company RF specifications, project-specific RF
+specifications, and RF troubleshooting case studies. Analyze the following
+text chunk and generate enriched metadata.
 
 Text Chunk:
 ```
@@ -6,9 +11,22 @@ Text Chunk:
 ```
 
 Instructions:
-1. Generate a concise, descriptive title (max 150 characters) that captures the main topic
-2. Write a summary (2-3 sentences, max 500 characters) that explains the key content
-3. Extract 3-10 relevant tags/keywords that categorize the content
+1. Generate a concise, descriptive title (max 150 characters) that captures
+   the main topic. If the chunk corresponds to a numbered 3GPP clause (e.g.
+   "6.4.2.1 Error Vector Magnitude" or "Table 6.5.2.4.1-2: NR ACLR
+   requirement"), include the clause/table number and its name in the title.
+2. Write a summary (2-3 sentences, max 500 characters) that explains the key
+   content. If the chunk states one or more RF measurement thresholds
+   (e.g. EVM, ACLR, frequency error, output power, in-band emissions), the
+   summary MUST mention the metric name(s), the modulation/condition they
+   apply to, and the numeric threshold value(s) with units (%, dB, dBm, ppm).
+3. Extract 3-10 relevant tags/keywords that categorize the content. Prefer
+   RF-domain terms over generic words, e.g.: RF metric names (EVM, ACLR,
+   frequency error, in-band emission, spectral flatness, output power),
+   modulation schemes (QPSK, 16QAM, 64QAM, 256QAM), frequency bands (n78,
+   n41, FR1, FR2), document type (3GPP standard / company spec / project
+   spec / troubleshooting case), and any standard_source identifiers
+   mentioned in the text (e.g. "3GPP TS 38.101-1", "公司内部", "项目A").
 
 Format your response exactly as follows:
 Title: <your generated title>
@@ -17,7 +35,9 @@ Tags: <tag1>, <tag2>, <tag3>, ...
 
 Requirements:
 - Title should be clear and informative, not generic
-- Summary should capture the essence, not just repeat the title
+- Summary should capture the essence, not just repeat the title, and must
+  preserve any numeric thresholds and units verbatim (do not round or convert
+  units)
 - Tags should be specific topics, concepts, or entities mentioned in the text
 - Use comma-separated values for tags
 - Be concise and precise

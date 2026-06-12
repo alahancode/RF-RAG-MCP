@@ -28,6 +28,7 @@ from src.observability.logger import get_logger
 # Libs layer imports
 from src.libs.loader.file_integrity import SQLiteIntegrityChecker
 from src.libs.loader.pdf_loader import PdfLoader
+from src.libs.loader.docx_loader import DocxLoader
 from src.libs.embedding.embedding_factory import EmbeddingFactory
 from src.libs.vector_store.vector_store_factory import VectorStoreFactory
 
@@ -141,12 +142,13 @@ class IngestionPipeline:
         self.integrity_checker = SQLiteIntegrityChecker(db_path=str(resolve_path("data/db/ingestion_history.db")))
         logger.info("  ✓ FileIntegrityChecker initialized")
         
-        # Stage 2: Loader
-        self.loader = PdfLoader(
+        # Stage 2: Loaders (selected at runtime based on file extension)
+        self._pdf_loader = PdfLoader(
             extract_images=True,
             image_storage_dir=str(resolve_path(f"data/images/{collection}"))
         )
-        logger.info("  ✓ PdfLoader initialized")
+        self._docx_loader = DocxLoader()
+        logger.info("  ✓ PdfLoader + DocxLoader initialized")
         
         # Stage 3: Chunker
         self.chunker = DocumentChunker(settings)
@@ -255,7 +257,15 @@ class IngestionPipeline:
             _notify("load", 2)
             
             _t0 = time.monotonic()
-            document = self.loader.load(str(file_path))
+            _suffix = Path(file_path).suffix.lower()
+            if _suffix == '.docx':
+                document = self._docx_loader.load(str(file_path))
+            elif _suffix == '.pdf':
+                document = self._pdf_loader.load(str(file_path))
+            else:
+                raise ValueError(
+                    f"Unsupported file type: {_suffix}. Supported: .pdf, .docx"
+                )
             _elapsed = (time.monotonic() - _t0) * 1000.0
             
             text_preview = document.text[:200].replace('\n', ' ') + "..." if len(document.text) > 200 else document.text

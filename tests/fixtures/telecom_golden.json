@@ -1,0 +1,191 @@
+{
+  "description": "Golden test set for telecom_rf collection. Each query has confirmed ground-truth chunk IDs located by answer-keyword matching against the ingested telecom documents (内部灵敏度规范标准.pdf / RF_Desense案例分享.pdf / 38101-1-j50_s06-06.docx). 'type' classifies the query: factual (direct lookup) or judgment (compare a measured value against a spec). Multiple expected_chunk_ids mean any single hit counts (e.g. a fact repeated across chunks). Used to compute Hit Rate@K and MRR.",
+  "version": "2.0",
+  "collection": "telecom_rf",
+  "test_cases": [
+    {
+      "query": "n41 频段的 desense 限值是多少",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0004_810ad98e", "4b438f38_0006_1b398678"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "n41 满功率发射时，Wi-Fi 2.4G 的 desense 限值为 ≤3dB（具体信道场景下另有 ≤2dB 的验收口径）。"
+    },
+    {
+      "query": "n78 频段旗舰档内部灵敏度要求是多少",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0002_c1b372a0", "4b438f38_0001_a9127659"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "旗舰档 n78 频段内部灵敏度要求为 -99.5dBm，严于 3GPP 标准约 4.1dB。"
+    },
+    {
+      "query": "垂直绕线和水平绕线电感产生的 desense 差异有多大",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0004_7b8faa7e", "20fd24cc_0005_371ae3f7"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "垂直绕线电感产生的 desense 约为水平绕线的 8~10 倍。"
+    },
+    {
+      "query": "n41 满功率 23dBm 时 Wi-Fi 2.4G CH6 实测 desense 是多少",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0007_aaf9591b"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "n41 + Wi-Fi 2.4G CH6（23dBm）实测 desense 为 1.7dB，CH11 为 1.1dB。"
+    },
+    {
+      "query": "CPE 产品使用外置天线时灵敏度要求如何调整",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0003_ceb4ad1f"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "CPE 产品使用外置天线，增益补偿后各频段在旗舰档要求基础上再严格 1dB。"
+    },
+    {
+      "query": "L2 电感原始方案用的是哪个厂家的型号",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0002_2c00c9ac"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "L2 原始选型为 Murata（LQP03TN3N3B02）垂直绕线电感。"
+    },
+    {
+      "query": "这次 desense 问题排查的根本原因是什么",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0003_ccffa637", "20fd24cc_0005_371ae3f7"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "L2 移除后 desense 基本消失，确认匹配网络电感（垂直绕线引发的近场磁耦合）为主要耦合源。"
+    },
+    {
+      "query": "TX 满功率发射时 BT 的 desense 限值是多少",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0004_810ad98e"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "共存 Desense 要求表中列出了各 5G 频段对 Wi-Fi 2.4G / Wi-Fi 5G / BT 的 desense 限值（如 n1 对 BT ≤3dB，n5 对 BT ≤2dB）。"
+    },
+    {
+      "query": "射频灵敏度恶化排查报告的文档编号是多少",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0000_3804fe08"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "文档编号 RF-DEBUG-2023-0412，标题为《射频灵敏度恶化（Desense）问题排查报告》。"
+    },
+    {
+      "query": "内部测试规范适用于哪些产品线",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0000_923b48d6"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "适用于 5G NR 智能手机 / CPE / 模组产品线，文档编号 RF-STD-2023-0089。"
+    },
+
+    {
+      "query": "我们 n78 旗舰机实测参考灵敏度 -98dBm，是否满足内部规范要求",
+      "type": "judgment",
+      "expected_chunk_ids": ["4b438f38_0002_c1b372a0"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "不满足。旗舰档 n78 内部要求为 -99.5dBm，实测 -98dBm 比要求差 1.5dB，判定不达标。"
+    },
+    {
+      "query": "n41 满功率发射时 GPS L1 desense 实测 2.5dB，是否超标",
+      "type": "judgment",
+      "expected_chunk_ids": ["4b438f38_0005_5d7bf05b"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "超标。n41 对 GPS L1（1575MHz）的 desense 限值为 ≤2dB，实测 2.5dB 超出限值。"
+    },
+    {
+      "query": "+55℃ 高温下灵敏度比常温恶化了 2.5dB，这个能接受吗",
+      "type": "judgment",
+      "expected_chunk_ids": ["4b438f38_0006_1b398678"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "不能接受。+55°C 允许相对常温恶化 ≤2dB，2.5dB 超出容差（仅 +70°C 极限压测才允许 ≤4dB）。"
+    },
+    {
+      "query": "单个频段单温度点超标 0.8dB，应该判 Pass 还是 Conditional Pass",
+      "type": "judgment",
+      "expected_chunk_ids": ["4b438f38_0006_1b398678"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "判 Conditional Pass（CP）。单频段单温度点超标 ≤1dB 且超标点不超过 2 个时判 CP；超过则为 Fail。"
+    },
+    {
+      "query": "n5 频段中端档参考灵敏度的内部要求是多少",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0001_a9127659"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "n5 中端档内部要求为 -102.0dBm（旗舰 -104.5，高端 -103.0）。"
+    },
+    {
+      "query": "内部测试规范相比 3GPP 标准严格了多少 dB",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0000_923b48d6"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "各项指标在 3GPP TS 38.101-1 基础上严于标准 3~6dB。"
+    },
+    {
+      "query": "射频指标被判 Fail 之后多久内要提交根因分析",
+      "type": "factual",
+      "expected_chunk_ids": ["4b438f38_0006_1b398678"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "Fail 判定后须在 48 小时内提交根因分析（8D 报告第一页），72 小时内提交临时方案，2 周内完成整改验证。"
+    },
+    {
+      "query": "把 L2 换成 0Ω 短路后 desense 还剩多少",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0002_2c00c9ac"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "L2 替换为 0Ω 短路后 desense 降至 1.3dB（原始 Murata 垂直绕线为 17.4dB）。"
+    },
+    {
+      "query": "近场扫描发现 L2 位置的磁场比周边高出多少",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0001_b9d7cc30"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "近场扫描显示 L2 位置（Sub-6G PA 输出匹配网络区域）磁场强度比周边高出约 18dB，是主要辐射源。"
+    },
+    {
+      "query": "最终采用哪种方案解决这次 desense 问题，为什么选它",
+      "type": "judgment",
+      "expected_chunk_ids": ["20fd24cc_0006_e9931806"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "采用换料方案：L2 由 Murata 垂直绕线改为 Coilcraft 0201HP-3N3XJLU 水平绕线。desense 降至 1.4dB、无效率损失、仅 BOM 替换、不改 PCB、0 天延期，综合最优。"
+    },
+    {
+      "query": "新增的电感选型设计规范 RF-RULE-047 规定了什么",
+      "type": "factual",
+      "expected_chunk_ids": ["20fd24cc_0008_a1f35d69"],
+      "expected_sources": ["RF_Desense案例分享.pdf"],
+      "reference_answer": "RF-RULE-047 规定：PA 输出匹配网络中，若串联电感与其他 RX 射频走线或模组水平距离 <5mm，禁止使用垂直绕线封装电感，必须改用水平绕线型号或纯容性匹配方案。"
+    },
+    {
+      "query": "多发射天线 UE 的时间对齐误差 TAE 上限是多少",
+      "type": "factual",
+      "expected_chunk_ids": ["a94a593e_1101_71fd7b37", "a94a593e_1102_d0a4cef1", "a94a593e_1129_48aa15fe", "a94a593e_1137_464ebf33"],
+      "expected_sources": ["38101-1-j50_s06-06.docx"],
+      "reference_answer": "对于具有多个发射天线连接器的 UE，时间对齐误差（TAE）不应超过 130ns。"
+    },
+    {
+      "query": "支持 Band n90 的 UE 发射要求参照哪个频段",
+      "type": "factual",
+      "expected_chunk_ids": ["a94a593e_0000_84094140", "a94a593e_0001_7699d0ab"],
+      "expected_sources": ["38101-1-j50_s06-06.docx"],
+      "reference_answer": "Band n90 的发射要求与 Band n41 一致，支持 n90 的 UE 须满足 n41 的最低要求。"
+    },
+
+    {
+      "query": "n78 灵敏度实测 -96dBm，符合 3GPP 标准吗，符合公司旗舰档要求吗",
+      "type": "comparative",
+      "expected_chunk_ids": ["4b438f38_0002_c1b372a0"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "符合 3GPP、但不符合公司旗舰档。n78 的 3GPP 要求为 -95.4dBm，实测 -96dBm 更优，满足 3GPP；但公司旗舰档要求 -99.5dBm，-96dBm 比要求差 3.5dB，不达标。"
+    },
+    {
+      "query": "n1 频段实测参考灵敏度 -98dBm，3GPP 和公司内部要求分别是多少，是否都达标",
+      "type": "comparative",
+      "expected_chunk_ids": ["4b438f38_0001_a9127659"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "n1 的 3GPP 要求 -97.4dBm，公司旗舰档 -101.5dBm。实测 -98dBm 满足 3GPP（-98 优于 -97.4），但不满足公司旗舰档（比 -101.5 差 3.5dB），公司口径不达标。"
+    },
+    {
+      "query": "我的 n5 desense 后灵敏度只有 -99dBm，比 3GPP 严格的公司标准是多少，差多少",
+      "type": "comparative",
+      "expected_chunk_ids": ["4b438f38_0001_a9127659"],
+      "expected_sources": ["内部灵敏度规范标准.pdf"],
+      "reference_answer": "n5 的 3GPP 要求 -100.4dBm，公司旗舰档 -104.5dBm。实测 -99dBm 连 3GPP 都不满足（差 1.4dB），距公司旗舰档差 5.5dB。"
+    }
+  ]
+}

@@ -120,7 +120,13 @@ class OpenAIVisionLLM(BaseVisionLLM):
             self.api_version = getattr(settings.llm, 'api_version', None)
         
         self._use_azure_auth = False
-        
+
+        # Base URL: explicit param > vision_settings.base_url (e.g. DashScope's
+        # OpenAI-compatible endpoint for Qwen-VL) > Azure-derived URL > default
+        vision_base_url = None
+        if vision_settings:
+            vision_base_url = getattr(vision_settings, 'base_url', None)
+
         if base_url:
             self.base_url = base_url
         elif azure_endpoint:
@@ -131,6 +137,8 @@ class OpenAIVisionLLM(BaseVisionLLM):
             self._use_azure_auth = True
             if not self.api_version:
                 self.api_version = "2024-02-15-preview"
+        elif vision_base_url:
+            self.base_url = vision_base_url
         else:
             self.base_url = self.DEFAULT_BASE_URL
         

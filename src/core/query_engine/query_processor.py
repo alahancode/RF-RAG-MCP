@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Pattern, Set
 
 import jieba
 
+from src.core.jieba_utils import ensure_rf_userdict_loaded
 from src.core.types import ProcessedQuery
 
 
@@ -113,6 +114,10 @@ class QueryProcessor:
             config: Optional configuration. Uses defaults if not provided.
         """
         self.config = config or QueryProcessorConfig()
+        # RF domain adaptation (Phase 2a): load RF terminology into jieba so
+        # query-side tokenization matches index-side SparseEncoder tokens
+        # (e.g. n78, EVM, 256QAM, 误差矢量幅度, 邻道选择性).
+        ensure_rf_userdict_loaded()
     
     def process(self, query: str) -> ProcessedQuery:
         """Process a user query into structured format.

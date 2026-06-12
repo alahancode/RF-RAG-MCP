@@ -16,12 +16,14 @@ from src.libs.llm.openai_vision_llm import OpenAIVisionLLM, OpenAIVisionLLMError
 from src.libs.llm.azure_llm import AzureLLM, AzureLLMError
 from src.libs.llm.deepseek_llm import DeepSeekLLM, DeepSeekLLMError
 from src.libs.llm.ollama_llm import OllamaLLM, OllamaLLMError
+from src.libs.llm.gemini_llm import GeminiLLM, GeminiLLMError
 
 # Register text-only LLM providers with factory
 LLMFactory.register_provider("openai", OpenAILLM)
 LLMFactory.register_provider("azure", AzureLLM)
 LLMFactory.register_provider("deepseek", DeepSeekLLM)
 LLMFactory.register_provider("ollama", OllamaLLM)
+LLMFactory.register_provider("gemini", GeminiLLM)
 
 # Note: Vision LLM providers will be registered in task B9+
 
@@ -44,6 +46,8 @@ __all__ = [
     "DeepSeekLLMError",
     "OllamaLLM",
     "OllamaLLMError",
+    "GeminiLLM",
+    "GeminiLLMError",
     # Vision LLM implementations
     "OpenAIVisionLLM",
     "OpenAIVisionLLMError",

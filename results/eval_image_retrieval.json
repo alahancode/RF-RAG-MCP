@@ -1,0 +1,213 @@
+{
+  "collections": [
+    "telecom_rf",
+    "telecom_rf_troubleshooting"
+  ],
+  "fusion_top_k": 10,
+  "final_top_k": 5,
+  "image_chunk_id": "20fd24cc_0008_f87a11b4",
+  "label_to_image": {
+    "IMG-NEARFIELD-HEATMAP": "f7ed4661_3_1",
+    "IMG-INDUCTOR-CT": "f7ed4661_6_1",
+    "IMG-FIELD-DIAGRAM": "f7ed4661_8_4",
+    "IMG-PCB-LAYOUT": "f7ed4661_4_1",
+    "IMG-SCHEMATIC": "f7ed4661_3_2"
+  },
+  "overall": {
+    "n": 5,
+    "image_rank1_accuracy": 0.8,
+    "stage1_chunk_hit_rate": 0.8
+  },
+  "items": [
+    {
+      "id": "IMG01",
+      "question": "显示辐射热点集中在匹配电感位置的近场扫描热力图",
+      "expected_label": "IMG-NEARFIELD-HEATMAP",
+      "expected_image": "f7ed4661_3_1",
+      "stage1_chunk_hit": false,
+      "stage1_chunk_rank": null,
+      "stage2_ranked_images": [
+        {
+          "image_id": "f7ed4661_6_1",
+          "label": "IMG-INDUCTOR-CT",
+          "similarity": 0.5631
+        },
+        {
+          "image_id": "f7ed4661_3_2",
+          "label": "IMG-SCHEMATIC",
+          "similarity": 0.5533
+        },
+        {
+          "image_id": "f7ed4661_3_1",
+          "label": "IMG-NEARFIELD-HEATMAP",
+          "similarity": 0.5489
+        },
+        {
+          "image_id": "f7ed4661_2_1",
+          "label": null,
+          "similarity": 0.5277
+        },
+        {
+          "image_id": "f7ed4661_8_4",
+          "label": "IMG-FIELD-DIAGRAM",
+          "similarity": 0.5155
+        }
+      ],
+      "stage2_top1_image": "f7ed4661_6_1",
+      "stage2_top1_label": "IMG-INDUCTOR-CT",
+      "image_rank1": 0.0
+    },
+    {
+      "id": "IMG02",
+      "question": "五款不同绕线工艺电感的 X-ray 内部结构对比图",
+      "expected_label": "IMG-INDUCTOR-CT",
+      "expected_image": "f7ed4661_6_1",
+      "stage1_chunk_hit": true,
+      "stage1_chunk_rank": 5,
+      "stage2_ranked_images": [
+        {
+          "image_id": "f7ed4661_6_1",
+          "label": "IMG-INDUCTOR-CT",
+          "similarity": 0.7919
+        },
+        {
+          "image_id": "f7ed4661_8_4",
+          "label": "IMG-FIELD-DIAGRAM",
+          "similarity": 0.5934
+        },
+        {
+          "image_id": "f7ed4661_3_2",
+          "label": "IMG-SCHEMATIC",
+          "similarity": 0.4399
+        },
+        {
+          "image_id": "f7ed4661_4_1",
+          "label": "IMG-PCB-LAYOUT",
+          "similarity": 0.4122
+        },
+        {
+          "image_id": "f7ed4661_3_1",
+          "label": "IMG-NEARFIELD-HEATMAP",
+          "similarity": 0.3904
+        }
+      ],
+      "stage2_top1_image": "f7ed4661_6_1",
+      "stage2_top1_label": "IMG-INDUCTOR-CT",
+      "image_rank1": 1.0
+    },
+    {
+      "id": "IMG03",
+      "question": "对比垂直绕线与水平绕线电感磁场方向的示意图",
+      "expected_label": "IMG-FIELD-DIAGRAM",
+      "expected_image": "f7ed4661_8_4",
+      "stage1_chunk_hit": true,
+      "stage1_chunk_rank": 2,
+      "stage2_ranked_images": [
+        {
+          "image_id": "f7ed4661_8_4",
+          "label": "IMG-FIELD-DIAGRAM",
+          "similarity": 0.7466
+        },
+        {
+          "image_id": "f7ed4661_6_1",
+          "label": "IMG-INDUCTOR-CT",
+          "similarity": 0.6876
+        },
+        {
+          "image_id": "f7ed4661_3_2",
+          "label": "IMG-SCHEMATIC",
+          "similarity": 0.4261
+        },
+        {
+          "image_id": "f7ed4661_2_1",
+          "label": null,
+          "similarity": 0.4084
+        },
+        {
+          "image_id": "f7ed4661_3_1",
+          "label": "IMG-NEARFIELD-HEATMAP",
+          "similarity": 0.3765
+        }
+      ],
+      "stage2_top1_image": "f7ed4661_8_4",
+      "stage2_top1_label": "IMG-FIELD-DIAGRAM",
+      "image_rank1": 1.0
+    },
+    {
+      "id": "IMG04",
+      "question": "RF 匹配区域在 PCB 顶层的布局位置图",
+      "expected_label": "IMG-PCB-LAYOUT",
+      "expected_image": "f7ed4661_4_1",
+      "stage1_chunk_hit": true,
+      "stage1_chunk_rank": 2,
+      "stage2_ranked_images": [
+        {
+          "image_id": "f7ed4661_4_1",
+          "label": "IMG-PCB-LAYOUT",
+          "similarity": 0.7029
+        },
+        {
+          "image_id": "f7ed4661_3_2",
+          "label": "IMG-SCHEMATIC",
+          "similarity": 0.6528
+        },
+        {
+          "image_id": "f7ed4661_8_4",
+          "label": "IMG-FIELD-DIAGRAM",
+          "similarity": 0.5134
+        },
+        {
+          "image_id": "f7ed4661_3_1",
+          "label": "IMG-NEARFIELD-HEATMAP",
+          "similarity": 0.4482
+        },
+        {
+          "image_id": "f7ed4661_6_1",
+          "label": "IMG-INDUCTOR-CT",
+          "similarity": 0.439
+        }
+      ],
+      "stage2_top1_image": "f7ed4661_4_1",
+      "stage2_top1_label": "IMG-PCB-LAYOUT",
+      "image_rank1": 1.0
+    },
+    {
+      "id": "IMG05",
+      "question": "PA 输出 Pi 型匹配网络（C-L-C）的电路原理图",
+      "expected_label": "IMG-SCHEMATIC",
+      "expected_image": "f7ed4661_3_2",
+      "stage1_chunk_hit": true,
+      "stage1_chunk_rank": 3,
+      "stage2_ranked_images": [
+        {
+          "image_id": "f7ed4661_3_2",
+          "label": "IMG-SCHEMATIC",
+          "similarity": 0.6763
+        },
+        {
+          "image_id": "f7ed4661_4_1",
+          "label": "IMG-PCB-LAYOUT",
+          "similarity": 0.5079
+        },
+        {
+          "image_id": "f7ed4661_2_1",
+          "label": null,
+          "similarity": 0.4498
+        },
+        {
+          "image_id": "f7ed4661_3_1",
+          "label": "IMG-NEARFIELD-HEATMAP",
+          "similarity": 0.4163
+        },
+        {
+          "image_id": "f7ed4661_8_4",
+          "label": "IMG-FIELD-DIAGRAM",
+          "similarity": 0.4141
+        }
+      ],
+      "stage2_top1_image": "f7ed4661_3_2",
+      "stage2_top1_label": "IMG-SCHEMATIC",
+      "image_rank1": 1.0
+    }
+  ]
+}

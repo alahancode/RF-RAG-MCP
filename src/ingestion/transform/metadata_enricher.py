@@ -18,6 +18,18 @@ logger = get_logger(__name__)
 # Default max parallel workers for LLM calls
 DEFAULT_MAX_WORKERS = 5
 
+# RF domain adaptation (Phase 2c/2d): synthetic RF documents (company_spec,
+# project_a_spec, troubleshooting_cases) start with a header line of the
+# form:
+#     *doc_type: company_spec | standard_source: 公司内部 | 适用频段: n78 (3300-3800 MHz)*
+# (the underscores are escaped as "\_" by the docx->markdown conversion).
+# This is parsed directly without needing an LLM.
+RF_HEADER_PATTERN = re.compile(
+    r'\*doc\\?_type:\s*(?P<doc_type>[^|*]+?)\s*\|\s*'
+    r'standard\\?_source:\s*(?P<standard_source>[^|*]+?)\s*\|\s*'
+    r'适用频段:\s*(?P<rf_band>[^*]+?)\s*\*'
+)
+
 
 class MetadataEnricher(BaseTransform):
     """Enriches chunk metadata with title, summary, and tags.
@@ -91,27 +103,90 @@ class MetadataEnricher(BaseTransform):
         trace: Optional[TraceContext] = None
     ) -> List[Chunk]:
         """Transform chunks by enriching their metadata.
-        
+
         Args:
             chunks: List of chunks to enrich
             trace: Optional trace context
-            
+
         Returns:
             List of enriched chunks (same length as input)
         """
         if not chunks:
             return []
-        
+
+        # RF domain adaptation (Phase 2c/2d): determine doc-level RF
+        # metadata (doc_type / standard_source / rf_band) once for the
+        # whole document and stamp it onto every chunk below. This works
+        # without an LLM and overrides the loader's generic
+        # doc_type=("docx"/"pdf") with an RF-semantic category, which the
+        # existing QueryProcessor `type:`/`doc_type` filter can then use to
+        # narrow retrieval.
+        doc_meta = self._extract_doc_level_metadata(chunks)
+        if doc_meta:
+            logger.info(f"RF doc-level metadata detected: {doc_meta}")
+
         # Process chunks in parallel if LLM is enabled
         if self.use_llm and self.llm:
-            return self._transform_parallel(chunks, trace)
+            return self._transform_parallel(chunks, trace, doc_meta)
         else:
-            return self._transform_sequential(chunks, trace)
-    
+            return self._transform_sequential(chunks, trace, doc_meta)
+
+    def _extract_doc_level_metadata(self, chunks: List[Chunk]) -> Dict[str, Any]:
+        """Derive doc-level RF metadata without an LLM.
+
+        Strategy:
+            1. Look for the synthetic-doc header line
+               ``*doc_type: X | standard_source: Y | 适用频段: Z*`` in any
+               chunk's text (it appears in the first chunk of
+               company_spec / project_a_spec / troubleshooting_cases).
+            2. If not found, fall back to filename-based heuristics for
+               3GPP standard documents (e.g. ``38101-1-j50_*.docx``).
+            3. If neither matches, return {} and leave the existing
+               ``doc_type`` (set by the loader, e.g. "docx"/"pdf") as-is.
+
+        Args:
+            chunks: All chunks belonging to a single source document.
+
+        Returns:
+            Dict with a subset of {doc_type, standard_source, rf_band} to
+            be merged into every chunk's metadata, or {} if undetermined.
+        """
+        for chunk in chunks:
+            text = chunk.text or ""
+            match = RF_HEADER_PATTERN.search(text)
+            if match:
+                # The docx->markdown conversion escapes underscores (e.g.
+                # "company_spec" -> "company\_spec") anywhere in the text,
+                # including inside the header values themselves.
+                return {
+                    "doc_type": match.group("doc_type").strip().replace("\\_", "_"),
+                    "standard_source": match.group("standard_source").strip().replace("\\_", "_"),
+                    "rf_band": match.group("rf_band").strip().replace("\\_", "_"),
+                }
+
+        # Fallback: filename-based heuristic for 3GPP standard documents
+        # (no synthetic header line).
+        source_path = ""
+        for chunk in chunks:
+            sp = (chunk.metadata or {}).get("source_path", "")
+            if sp:
+                source_path = sp
+                break
+
+        name = Path(source_path).name.lower()
+        if "38101" in name or "3gpp" in name:
+            return {
+                "doc_type": "3gpp_standard",
+                "standard_source": "3GPP TS 38.101-1",
+            }
+
+        return {}
+
     def _enrich_single_chunk(
-        self, 
-        chunk: Chunk, 
-        trace: Optional[TraceContext] = None
+        self,
+        chunk: Chunk,
+        trace: Optional[TraceContext] = None,
+        doc_meta: Optional[Dict[str, Any]] = None,
     ) -> Tuple[Chunk, str, Optional[str]]:
         """Enrich a single chunk. Thread-safe.
         
@@ -144,9 +219,10 @@ class MetadataEnricher(BaseTransform):
             final_metadata = {
                 **(chunk.metadata or {}),
                 **enriched_metadata,
+                **(doc_meta or {}),
                 'enriched_by': enriched_by
             }
-            
+
             enriched_chunk = Chunk(
                 id=chunk.id,
                 text=chunk.text,
@@ -154,7 +230,7 @@ class MetadataEnricher(BaseTransform):
                 source_ref=chunk.source_ref
             )
             return (enriched_chunk, enriched_by, None)
-            
+
         except Exception as e:
             logger.error(f"Failed to enrich chunk {chunk.id}: {e}")
             text_preview = ""
@@ -165,6 +241,7 @@ class MetadataEnricher(BaseTransform):
                 'title': 'Untitled',
                 'summary': text_preview,
                 'tags': [],
+                **(doc_meta or {}),
                 'enriched_by': 'error',
                 'enrich_error': str(e)
             }
@@ -177,21 +254,22 @@ class MetadataEnricher(BaseTransform):
             return (enriched_chunk, "error", str(e))
     
     def _transform_parallel(
-        self, 
-        chunks: List[Chunk], 
-        trace: Optional[TraceContext] = None
+        self,
+        chunks: List[Chunk],
+        trace: Optional[TraceContext] = None,
+        doc_meta: Optional[Dict[str, Any]] = None,
     ) -> List[Chunk]:
         """Process chunks in parallel using ThreadPoolExecutor."""
         max_workers = min(DEFAULT_MAX_WORKERS, len(chunks))
         enriched_chunks = [None] * len(chunks)
         llm_enhanced_count = 0
         fallback_count = 0
-        
+
         logger.debug(f"Processing {len(chunks)} chunks in parallel (max_workers={max_workers})")
-        
+
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             future_to_idx = {
-                executor.submit(self._enrich_single_chunk, chunk, trace): idx
+                executor.submit(self._enrich_single_chunk, chunk, trace, doc_meta): idx
                 for idx, chunk in enumerate(chunks)
             }
             
@@ -230,9 +308,10 @@ class MetadataEnricher(BaseTransform):
         return enriched_chunks
     
     def _transform_sequential(
-        self, 
-        chunks: List[Chunk], 
-        trace: Optional[TraceContext] = None
+        self,
+        chunks: List[Chunk],
+        trace: Optional[TraceContext] = None,
+        doc_meta: Optional[Dict[str, Any]] = None,
     ) -> List[Chunk]:
         """Process chunks sequentially (fallback when LLM disabled)."""
         enriched_chunks = []
@@ -269,6 +348,7 @@ class MetadataEnricher(BaseTransform):
                 final_metadata = {
                     **(chunk.metadata or {}),
                     **enriched_metadata,
+                    **(doc_meta or {}),
                     'enriched_by': enriched_by
                 }
                 
@@ -294,6 +374,7 @@ class MetadataEnricher(BaseTransform):
                     'title': 'Untitled',
                     'summary': text_preview,
                     'tags': [],
+                    **(doc_meta or {}),
                     'enriched_by': 'error',
                     'enrich_error': str(e)
                 }

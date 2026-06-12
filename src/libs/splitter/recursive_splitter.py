@@ -40,15 +40,31 @@ class RecursiveSplitter(BaseSplitter):
     """
     
     DEFAULT_SEPARATORS = [
-        "\n\n",  # Double newline (paragraphs)
-        "\n",    # Single newline
-        ". ",    # Sentence endings
-        "! ",
-        "? ",
-        "; ",
-        ", ",
-        " ",     # Spaces
-        "",      # Characters
+        # --- RF/3GPP domain adaptation (Phase 2b) ---
+        # 3GPP clause headings are rendered as Markdown headers by the
+        # docx->markdown loader, e.g. "#### 6.4.2.1a Error Vector Magnitude
+        # including symbols with transient period" or
+        # "## 6.4 Transmit signal quality". Splitting on these first keeps
+        # each numbered clause (and its title) together with its body text
+        # instead of being split mid-clause by generic paragraph/line
+        # separators.
+        r"\n#{1,6}\s+\d+(?:\.[\dA-Za-z]+)*\s",
+        # Any other markdown heading (no leading clause number).
+        r"\n#{1,6}\s",
+        # Table / Figure / Clause references (e.g. "Table 6.4.2.1-2:
+        # Parameters for Error Vector Magnitude") - split *before* the
+        # caption so the table stays together with its caption in the
+        # following chunk rather than being orphaned at the end of the
+        # previous one.
+        r"\nTable\s",
+        r"\nFigure\s",
+        r"\nClause\s",
+        # --- generic separators (same priority as before) ---
+        r"\n\n",          # Double newline (paragraphs)
+        r"\n",            # Single newline
+        r"[.!?;,]\s",     # Sentence/clause endings
+        r"\s",            # Whitespace
+        r"",              # Characters
     ]
     
     def __init__(
@@ -107,12 +123,19 @@ class RecursiveSplitter(BaseSplitter):
         self.separators = separators if separators is not None else self.DEFAULT_SEPARATORS
         
         # Initialize LangChain splitter
+        # RF domain adaptation (Phase 2b): the default separators above are
+        # regex patterns (clause-numbered Markdown headings, "Table"/
+        # "Figure"/"Clause" boundaries, punctuation classes), so regex
+        # matching must be enabled. Callers that pass their own literal
+        # `separators` can opt back into literal matching via
+        # `is_separator_regex=False` in **kwargs.
+        kwargs.setdefault("is_separator_regex", True)
+
         self._splitter = RecursiveCharacterTextSplitter(
             chunk_size=self.chunk_size,
             chunk_overlap=self.chunk_overlap,
             separators=self.separators,
             length_function=len,
-            is_separator_regex=False,
             **kwargs,
         )
     

@@ -1,0 +1,685 @@
+{
+  "label": "baseline",
+  "collection": "telecom_rf",
+  "fusion_top_k": 10,
+  "final_top_k": 5,
+  "ragas_enabled": true,
+  "overall": {
+    "n": 31,
+    "hit_rate": 0.8709677419354839,
+    "mrr": 0.7338709677419355,
+    "chunk_recall": 0.7903225806451613,
+    "context_precision": 0.8258064515599461,
+    "context_recall": 0.8978494623655914
+  },
+  "by_category": {
+    "factual": {
+      "n": 10,
+      "hit_rate": 0.6,
+      "mrr": 0.6,
+      "chunk_recall": 0.6,
+      "context_precision": 0.76499999995225,
+      "context_recall": 1.0
+    },
+    "judgment": {
+      "n": 8,
+      "hit_rate": 1.0,
+      "mrr": 0.59375,
+      "chunk_recall": 1.0,
+      "context_precision": 0.8854166666161458,
+      "context_recall": 0.8541666666666666
+    },
+    "comparative": {
+      "n": 7,
+      "hit_rate": 1.0,
+      "mrr": 0.8571428571428571,
+      "chunk_recall": 0.6428571428571429,
+      "context_precision": 0.7619047618571428,
+      "context_recall": 0.7142857142857143
+    },
+    "troubleshooting": {
+      "n": 6,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "context_precision": 0.922222222151111,
+      "context_recall": 1.0
+    }
+  },
+  "items": [
+    {
+      "id": "F01",
+      "type": "factual",
+      "question": "n78 256QAM 的 3GPP EVM 门限是多少？",
+      "expected_chunk_ids": [
+        "a94a593e_1041_9a0d53e7"
+      ],
+      "retrieved_chunk_ids": [
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0000_73bcc572",
+        "a94a593e_1040_777c1b32"
+      ],
+      "hit": 0.0,
+      "mrr": 0.0,
+      "chunk_recall": 0.0,
+      "ragas_context_precision": 0.19999999998,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F02",
+      "type": "factual",
+      "question": "公司规格对 n78 256QAM EVM 的要求是多少？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0001_4ee8cfa6",
+        "ab17a699_0000_3a98fe02",
+        "a94a593e_1040_777c1b32",
+        "caa08e2a_0000_73bcc572"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F03",
+      "type": "factual",
+      "question": "项目A规格的 256QAM EVM 门限是多少？",
+      "expected_chunk_ids": [
+        "ab17a699_0000_3a98fe02"
+      ],
+      "retrieved_chunk_ids": [
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "d793ff57_0000_04f180f5",
+        "a94a593e_1040_777c1b32",
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F04",
+      "type": "factual",
+      "question": "3GPP 对 NR UE 的 ACLR 最低要求是多少？",
+      "expected_chunk_ids": [
+        "a94a593e_1161_8251e480"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "4b438f38_0000_923b48d6",
+        "caa08e2a_0001_4ee8cfa6"
+      ],
+      "hit": 0.0,
+      "mrr": 0.0,
+      "chunk_recall": 0.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F05",
+      "type": "factual",
+      "question": "公司规格的 ACLR 门限是多少？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "a94a593e_1249_2cff6439"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F06",
+      "type": "factual",
+      "question": "3GPP 对载波频率误差的要求是多少？",
+      "expected_chunk_ids": [
+        "a94a593e_1037_0a4ebd89"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "4b438f38_0001_a9127659",
+        "4b438f38_0000_923b48d6"
+      ],
+      "hit": 0.0,
+      "mrr": 0.0,
+      "chunk_recall": 0.0,
+      "ragas_context_precision": 0.49999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F07",
+      "type": "factual",
+      "question": "公司规格对频率误差的要求是多少？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "4b438f38_0003_ceb4ad1f",
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F08",
+      "type": "factual",
+      "question": "3GPP 对 64QAM 的 EVM 门限是多少？",
+      "expected_chunk_ids": [
+        "a94a593e_1041_9a0d53e7"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0000_73bcc572",
+        "a94a593e_1040_777c1b32"
+      ],
+      "hit": 0.0,
+      "mrr": 0.0,
+      "chunk_recall": 0.0,
+      "ragas_context_precision": 0.19999999998,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F09",
+      "type": "factual",
+      "question": "公司规格对 PC3 最大输出功率的容差要求是多少？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0001_4ee8cfa6",
+        "4b438f38_0006_1b398678",
+        "4b438f38_0003_ceb4ad1f",
+        "ab17a699_0000_3a98fe02"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.9999999999,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "F10",
+      "type": "factual",
+      "question": "单板 RX 参考灵敏度恶化案例中定位到的根因是什么？",
+      "expected_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "caa08e2a_0001_4ee8cfa6"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "20fd24cc_0000_3804fe08",
+        "caa08e2a_0002_0c5b50e8",
+        "caa08e2a_0000_73bcc572",
+        "20fd24cc_0001_b9d7cc30"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.7499999999625,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "J01",
+      "type": "judgment",
+      "question": "某 n78 板 256QAM EVM 测得 3.3%，是否符合公司规格？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.8333333332916666,
+      "ragas_context_recall": 0.5
+    },
+    {
+      "id": "J02",
+      "type": "judgment",
+      "question": "EVM 测得 3.3%，是否符合项目A规格？",
+      "expected_chunk_ids": [
+        "ab17a699_0000_3a98fe02"
+      ],
+      "retrieved_chunk_ids": [
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0002_0c5b50e8",
+        "d793ff57_0000_04f180f5",
+        "a94a593e_1040_777c1b32"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "J03",
+      "type": "judgment",
+      "question": "EVM 测得 2.9%，是否符合公司规格？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0002_0c5b50e8",
+        "caa08e2a_0000_73bcc572"
+      ],
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.8333333332916666,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "J04",
+      "type": "judgment",
+      "question": "ACLR 测得 31 dB，是否符合公司规格？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "a94a593e_1249_2cff6439",
+        "a94a593e_1161_8251e480",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0001_4ee8cfa6"
+      ],
+      "hit": 1.0,
+      "mrr": 0.25,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.7499999999625,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "J05",
+      "type": "judgment",
+      "question": "频率误差测得 +0.08 ppm，是否符合公司规格？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0002_0c5b50e8",
+        "a94a593e_1105_fe6e7e44"
+      ],
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.8333333332916666,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "J06",
+      "type": "judgment",
+      "question": "频率误差测得 +0.04 ppm，是否符合公司规格？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "d793ff57_0000_04f180f5",
+        "ab17a699_0000_3a98fe02",
+        "a94a593e_1105_fe6e7e44",
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "hit": 1.0,
+      "mrr": 0.5,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "J07",
+      "type": "judgment",
+      "question": "64QAM EVM 测得 7.5%，是否符合公司规格？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0001_4ee8cfa6",
+        "a94a593e_1040_777c1b32",
+        "caa08e2a_0002_0c5b50e8",
+        "ab17a699_0000_3a98fe02"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.8333333332916666,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "J08",
+      "type": "judgment",
+      "question": "最大输出功率测得 23.8 dBm，是否符合公司规格？",
+      "expected_chunk_ids": [
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0000_73bcc572",
+        "20fd24cc_0004_7b8faa7e",
+        "ab17a699_0000_3a98fe02"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.9999999999,
+      "ragas_context_recall": 0.3333333333333333
+    },
+    {
+      "id": "C01",
+      "type": "comparative",
+      "question": "256QAM EVM，公司规格比 3GPP 严多少？",
+      "expected_chunk_ids": [
+        "a94a593e_1041_9a0d53e7",
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "4b438f38_0000_923b48d6",
+        "caa08e2a_0000_73bcc572"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 0.5,
+      "ragas_context_precision": 0.3333333333,
+      "ragas_context_recall": 0.0
+    },
+    {
+      "id": "C02",
+      "type": "comparative",
+      "question": "ACLR，公司规格比 3GPP 严多少？",
+      "expected_chunk_ids": [
+        "a94a593e_1161_8251e480",
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "a94a593e_1249_2cff6439"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 0.5,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "C03",
+      "type": "comparative",
+      "question": "频率误差，公司规格比 3GPP 严多少？",
+      "expected_chunk_ids": [
+        "a94a593e_1037_0a4ebd89",
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "4b438f38_0000_923b48d6",
+        "4b438f38_0001_a9127659"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 0.5,
+      "ragas_context_precision": 0.49999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "C04",
+      "type": "comparative",
+      "question": "256QAM EVM 门限，3GPP、项目A、公司三档由松到严如何排序？",
+      "expected_chunk_ids": [
+        "a94a593e_1041_9a0d53e7",
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "a94a593e_1040_777c1b32"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 0.6666666666666666,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "C05",
+      "type": "comparative",
+      "question": "三个标准里，哪个对 256QAM EVM 的要求最严？",
+      "expected_chunk_ids": [
+        "a94a593e_1041_9a0d53e7",
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "d793ff57_0000_04f180f5",
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0002_0c5b50e8",
+        "20fd24cc_0003_ccffa637"
+      ],
+      "hit": 1.0,
+      "mrr": 0.5,
+      "chunk_recall": 0.6666666666666666,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "C06",
+      "type": "comparative",
+      "question": "ACLR 上，项目A和公司规格哪个更严？",
+      "expected_chunk_ids": [
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "caa08e2a_0001_4ee8cfa6",
+        "a94a593e_1249_2cff6439"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.49999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "C07",
+      "type": "comparative",
+      "question": "一块板 256QAM EVM 测得 3.1%，它符合哪些标准、不符合哪些？",
+      "expected_chunk_ids": [
+        "a94a593e_1041_9a0d53e7",
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0002_0c5b50e8",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572"
+      ],
+      "hit": 1.0,
+      "mrr": 0.5,
+      "chunk_recall": 0.6666666666666666,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 0.0
+    },
+    {
+      "id": "T01",
+      "type": "troubleshooting",
+      "question": "n78 频率误差全部试制板一致偏大，应先怀疑什么？",
+      "expected_chunk_ids": [
+        "caa08e2a_0000_73bcc572"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "d793ff57_0000_04f180f5",
+        "ab17a699_0000_3a98fe02",
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.9999999999,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "T02",
+      "type": "troubleshooting",
+      "question": "约 30% 的板 ACLR 卡在 31~32 dB，根因方向是什么？",
+      "expected_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "caa08e2a_0001_4ee8cfa6"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "caa08e2a_0001_4ee8cfa6",
+        "a94a593e_1161_8251e480",
+        "d793ff57_0000_04f180f5",
+        "a94a593e_1249_2cff6439"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.99999999995,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "T03",
+      "type": "troubleshooting",
+      "question": "个别单板 RX 参考灵敏度比同批差 3~4 dB，应先查什么？",
+      "expected_chunk_ids": [
+        "caa08e2a_0000_73bcc572",
+        "caa08e2a_0001_4ee8cfa6"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0002_0c5b50e8",
+        "caa08e2a_0000_73bcc572",
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0005_371ae3f7"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.8333333332916666,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "T04",
+      "type": "troubleshooting",
+      "question": "n78 高端信道最大输出功率偏低、低端正常，怎么定位？",
+      "expected_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0000_73bcc572",
+        "4b438f38_0006_1b398678",
+        "ab17a699_0000_3a98fe02"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.9999999999,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "T05",
+      "type": "troubleshooting",
+      "question": "长时间发射后 256QAM EVM 漂移、冷机正常，根因是什么？",
+      "expected_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0001_4ee8cfa6",
+        "caa08e2a_0000_73bcc572",
+        "ab17a699_0000_3a98fe02",
+        "d793ff57_0000_04f180f5",
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.699999999965,
+      "ragas_context_recall": 1.0
+    },
+    {
+      "id": "T06",
+      "type": "troubleshooting",
+      "question": "某 CA 双载波组合下 RX 出现 de-sense、单载波正常，排查方向？",
+      "expected_chunk_ids": [
+        "caa08e2a_0002_0c5b50e8"
+      ],
+      "retrieved_chunk_ids": [
+        "caa08e2a_0002_0c5b50e8",
+        "20fd24cc_0000_3804fe08",
+        "20fd24cc_0005_371ae3f7",
+        "20fd24cc_0006_e9931806",
+        "20fd24cc_0001_b9d7cc30"
+      ],
+      "hit": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 1.0,
+      "ragas_context_precision": 0.9999999999,
+      "ragas_context_recall": 1.0
+    }
+  ]
+}

@@ -40,6 +40,12 @@ def _register_vision_providers() -> None:
         LLMFactory.register_vision_provider("openai", OpenAIVisionLLM)
     except ImportError:
         pass
+    
+    try:
+        from src.libs.llm.gemini_vision_llm import GeminiVisionLLM
+        LLMFactory.register_vision_provider("gemini", GeminiVisionLLM)
+    except ImportError:
+        pass
 
 
 class LLMFactory:

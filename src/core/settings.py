@@ -2,11 +2,40 @@
 
 from __future__ import annotations
 
+import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
 import yaml
+
+# ---------------------------------------------------------------------------
+# Environment variable substitution
+# ---------------------------------------------------------------------------
+# Matches ${VAR_NAME} or ${VAR_NAME:-default} inside YAML string values.
+_ENV_VAR_PATTERN = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-(.*?))?\}")
+
+
+def _expand_env_vars(value: Any) -> Any:
+    """Recursively replace ``${VAR_NAME}`` / ``${VAR_NAME:-default}`` placeholders.
+
+    Strings containing ``${VAR}`` are substituted with the corresponding
+    environment variable. If the env var is unset and no default is given,
+    the placeholder is replaced with an empty string. Non-string values
+    (dicts, lists, scalars) are walked recursively.
+    """
+    if isinstance(value, str):
+        def _sub(match: "re.Match[str]") -> str:
+            var_name, default = match.group(1), match.group(2)
+            return os.environ.get(var_name, default if default is not None else "")
+
+        return _ENV_VAR_PATTERN.sub(_sub, value)
+    if isinstance(value, dict):
+        return {k: _expand_env_vars(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_expand_env_vars(v) for v in value]
+    return value
 
 # ---------------------------------------------------------------------------
 # Repo root & path resolution
@@ -318,8 +347,18 @@ def load_settings(path: str | Path | None = None) -> Settings:
     if not settings_path.exists():
         raise SettingsError(f"Settings file not found: {settings_path}")
 
+    # Load .env (if present) so ${VAR} placeholders in settings.yaml resolve.
+    # Does not override variables already set in the real environment.
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(REPO_ROOT / ".env", override=False)
+    except ImportError:
+        pass
+
     with settings_path.open("r", encoding="utf-8") as handle:
         data = yaml.safe_load(handle)
+
+    data = _expand_env_vars(data or {})
 
     settings = Settings.from_dict(data or {})
     validate_settings(settings)

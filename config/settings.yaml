@@ -6,12 +6,10 @@
 # LLM Configuration
 # =============================================================================
 llm:
-  provider: "openai"  # Options: openai, azure, ollama, deepseek
-  model: "gpt-4o"
-  deployment_name: "gpt-4o"
-  azure_endpoint: "https://YOUR_ENDPOINT.openai.azure.com/"
-  api_version: "2024-02-15-preview"
-  api_key: "YOUR_API_KEY_HERE"
+  provider: "gemini"
+  model: "gemini-2.0-flash"
+  api_key: "${GEMINI_API_KEY}"
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
   temperature: 0.0
   max_tokens: 4096
 
@@ -19,32 +17,25 @@ llm:
 # Embedding Configuration
 # =============================================================================
 embedding:
-  provider: "openai"  # Options: openai, azure, ollama
-  model: "text-embedding-ada-002"
-  dimensions: 1536  # text-embedding-ada-002 固定维度 (不传递给API, 仅用于验证)
-  # Azure-compatible settings (azure_endpoint triggers Azure compat mode):
-  azure_endpoint: "https://YOUR_ENDPOINT.openai.azure.com/"
-  deployment_name: "text-embedding-ada-002"
-  api_version: "2024-02-15-preview"
-  api_key: "YOUR_API_KEY_HERE"
-  # OpenAI-specific settings (if provider is openai):
-  # api_key: "YOUR_API_KEY_HERE"
+  provider: "qwen"
+  model: "text-embedding-v4"
+  dimensions: 1024
+  api_key: "${QWEN_API_KEY}"
 
 # =============================================================================
 # Vision LLM Configuration (for Image Captioning)
 # =============================================================================
 vision_llm:
-  enabled: true  # Set to true to enable vision capabilities
-  provider: "openai"  # Options: openai, azure, ollama
-  model: "gpt-4o"  # Options: gpt-4o, gpt-4-vision-preview (OpenAI), llava (Ollama)
-  # Azure-compatible settings (azure_endpoint triggers Azure compat mode):
-  azure_endpoint: "https://YOUR_ENDPOINT.openai.azure.com/"
-  deployment_name: "gpt-4o"
-  api_version: "2024-02-15-preview"
-  api_key: "YOUR_API_KEY_HERE"
-  # Ollama-specific settings (if provider is ollama):
-  # base_url: "http://localhost:11434"
-  max_image_size: 2048  # Max dimension (width/height) for image compression
+  enabled: true
+  # Phase 5b: Gemini (GEMINI_API_KEY) returns 429/400/404 (quota), same as the
+  # text LLM in Phase 3/4. Switched to Qwen-VL via DashScope's OpenAI-compatible
+  # endpoint (provider="openai" + base_url override), reusing QWEN_API_KEY
+  # (same key already used for embedding + Ragas judge).
+  provider: "openai"
+  model: "qwen-vl-plus"
+  api_key: "${QWEN_API_KEY}"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  max_image_size: 2048
 
 # =============================================================================
 # Vector Store Configuration
@@ -67,16 +58,16 @@ retrieval:
 # Rerank Configuration
 # =============================================================================
 rerank:
-  enabled: false
-  provider: "none"  # Options: none, cross_encoder, llm
-  model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  enabled: true
+  provider: "cross_encoder"
+  model: "BAAI/bge-reranker-base"   # 中英双语, 本地运行, 无需API
   top_k: 5
 
 # =============================================================================
 # Evaluation Configuration
 # =============================================================================
 evaluation:
-  enabled: false
+  enabled: true
   provider: "custom"  # Options: ragas, deepeval, custom
   metrics:
     - "hit_rate"
@@ -99,14 +90,27 @@ ingestion:
   chunk_size: 1000
   chunk_overlap: 200
   splitter: "recursive"  # Options: recursive, semantic, fixed_length
-  batch_size: 100
+  batch_size: 10  # Qwen embedding API limit: max 10 texts per call
   
   # Chunk Refiner Configuration (C5)
   chunk_refiner:
-    use_llm: true  # Set to true to enable LLM-based refinement (requires LLM config)
+    # NOTE (RF adaptation): the configured Gemini LLM (settings.llm) is
+    # currently non-functional (429 quota=0 / 400 / 404 across all tried
+    # models), so use_llm=true would only add latency before falling back
+    # to rule-based refinement anyway (enrich_fallback_reason: llm_failed).
+    # Disabled here to avoid pointless failed calls; rule-based refinement
+    # (which preserves the new RF-aware Markdown clause headings from the
+    # splitter) is used instead. Re-enable once a working LLM is configured.
+    use_llm: false
     # When use_llm is false or LLM call fails, falls back to rule-based refinement
-  
+
   # Metadata Enricher Configuration (C6)
   metadata_enricher:
-    use_llm: true  # Set to true to enable LLM-based enrichment (requires LLM config)
+    # NOTE (RF adaptation): same as chunk_refiner above - the configured
+    # Gemini LLM is non-functional, so LLM enrichment always falls back to
+    # rule-based metadata. The rule-based path now also performs RF-specific
+    # doc_type/standard_source/rf_band extraction (see
+    # MetadataEnricher._extract_doc_level_metadata), which does not require
+    # an LLM. Re-enable use_llm once a working LLM is configured.
+    use_llm: false
     # When use_llm is false or LLM call fails, falls back to rule-based enrichment
