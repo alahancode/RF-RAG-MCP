@@ -317,6 +317,8 @@ class DiagnosisSession(BaseModel):
     hypotheses: list[Hypothesis] = Field(default_factory=list)
     experiment_plans: list[ExperimentPlan] = Field(default_factory=list)
     experiment_results: list[ExperimentResult] = Field(default_factory=list)
+    processed_experiment_ids: list[str] = Field(default_factory=list)  # 已被 update 消费的实验，防 UPDATE 死循环
+    summary_requested: bool = False                                    # 用户显式要草稿（draft 命令置 True）
     triage: TriageSignals = Field(default_factory=TriageSignals)
     confidence: Confidence = Confidence.LOW
     next_action: NextAction = NextAction.ASK_USER
@@ -382,12 +384,33 @@ def decide_next_action(s: DiagnosisSession) -> NextAction:
     if _user_requested_summary(s) or _converged(s):            return NextAction.GENERATE_CASE_RECORD
     return NextAction.ASK_USER
 ```
+辅助判定（确定式，必须按这个语义实现，否则状态机会死循环）：
+- `_missing_critical_facts(s)` = `s.issue_type == UNKNOWN` 或 `bool(s.missing_facts)`。
+  其中 `missing_facts` 由 classify 用 **skill pack 的 `required_facts` 与已知 facts 做差**得到
+  （不是 LLM 自由发挥）。用户回答后 classify 重算，差集清空即停止追问。
+- `_has_unprocessed_result(s)` = `bool(s.hypotheses)` 且**存在 experiment_result 的
+  `experiment_id` 不在 `s.processed_experiment_ids` 中**。update step 消费后必须把该 id 追加进
+  `processed_experiment_ids`，否则 UPDATE_DIAGNOSIS 会每轮重复触发、重复记账、置信度虚高。
+- `_user_requested_summary(s)` = `s.summary_requested`（由 CLI `draft` 命令置位）。
+- `_pending_experiment(s)` = 有 `experiment_plans` 但还没收到对应结果。
+
 - **收敛建议条件**（仅用于建议 close，不自动 close）：`top.confidence == high` 且
   `len(top.supporting_evidence) - len(second.supporting_evidence) >= 1`。
-- **铁律**：任何分支都不得把单次实验自动等同于根因确认。
+- **铁律**：任何分支都不得把单次实验自动等同于根因确认。update step 处理完实验后，
+  `next_action` **必须回交 `decide_next_action(session)`**，不得硬编码为 RECOMMEND_EXPERIMENT。
 
 `DiagnosisOrchestrator.step(session, user_input=None)`：调用 `decide_next_action` → 分派到对应
 step → 更新 session → `store.save()` + `store.log_trace()` → 返回 `(session, 用户可读响应)`。
+
+**生产装配（`wiring.py::build_orchestrator` —— 必做，否则 v1 是空壳）**：`DiagnosisOrchestrator`
+本身不含任何 step 实现，step 通过构造参数注入。必须有一个 `build_orchestrator(store, *, llm=None,
+skill_packs=None, adapter=None, settings=None)` 工厂，把真实 `LLM` + `EvidenceAdapter` +
+`load_all("configs/skills")` 包成 6 个 step 闭包（classify/retrieve/hypotheses/experiment/update/
+case_record）注入 orchestrator。**CLI/前端/MCP 都必须经由 `build_orchestrator` 取得装配好的
+orchestrator，绝不能 `DiagnosisOrchestrator(store=store)` 裸构造**（那样所有 step 为 None，
+dispatch 只会返回 "...step is not configured" 占位串，agent 不工作）。注入闭包负责：从 session 取
+当前 issue_type 对应的 skill pack、调用对应 step 函数、把结果写回 session、返回 `[阶段] 摘要` 文本。
+update 闭包从 `session.experiment_results` 取第一条"未处理"的结果交给 `update_with_experiment_result`。
 
 ---
 
@@ -585,7 +608,9 @@ def update_with_experiment_result(session, result, skill_pack, llm):
         h.confidence = h.compute_confidence()
         if not result.complete and h.confidence == Confidence.HIGH:
             h.confidence = Confidence.MEDIUM                            # 不完整结果禁升 high
-    session.experiment_results.append(result)
+    if result not in session.experiment_results:                       # 入口层可能已 append，幂等
+        session.experiment_results.append(result)
+    session.processed_experiment_ids.append(result.experiment_id)      # 标记已处理，防 UPDATE 死循环
     session.confidence = session.ranked_hypotheses()[0].confidence
     session.next_action = decide_next_action(session)                  # 交还状态机，绝不自动 close
     return session.ranked_hypotheses(), llm.explain(session, branch), session.next_action
